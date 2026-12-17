@@ -4,7 +4,7 @@
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0b0914;--card:#141221;--line:#2d2942;--pink:#ff58b2;--violet:#7a3cff;--ton:#2a8cff;--green:#17b358;--text:#f6f4ff;--mute:#a29bc2;color-scheme:dark}
+:root{--bg:#0b0914;--card:#141221;--line:#2d2942;--ton:#2a8cff;--text:#f6f4ff;--mute:#a29bc2;color-scheme:dark}
 *{box-sizing:border-box;margin:0}
 body{background:radial-gradient(circle at 50% 0%,#281647 0%,var(--bg) 45%);color:var(--text);font:600 13px/1.35 Manrope,system-ui,sans-serif;display:flex;justify-content:center}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
@@ -26,34 +26,22 @@ header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-betwee
 .bal{display:flex;align-items:center;gap:7px;background:#1b192c;border:1px solid var(--line);border-radius:999px;padding:4px 4px 4px 10px;flex:none}
 .ton{width:18px;height:18px;border-radius:50%;background:var(--ton);display:inline-block}
 .plus{width:28px;height:28px;border-radius:50%;background:#fff;color:#111;font-size:19px;font-weight:900;line-height:1}
-.banner{position:relative;border-radius:18px;overflow:hidden;border:1px solid #4c3b78;background:linear-gradient(90deg,#1a1733,#3e1d6e 55%,#7c287d);padding:16px;margin:6px 0 10px;display:flex;justify-content:space-between;align-items:center}
-.banner small{display:inline-block;background:#f5c542;color:#1b1300;font:900 10px/1 Manrope;padding:4px 8px;border-radius:999px;margin-bottom:6px;text-transform:uppercase}
-.banner b{display:block;font:900 20px/1.1 Unbounded,sans-serif;text-transform:uppercase}
+.img-btn{display:block;width:100%;border-radius:18px;overflow:hidden;border:1px solid #4c3b78;margin:6px 0 10px}
+.img-btn img{display:block;width:100%;height:auto;object-fit:cover}
 .leaders{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
 .lead{background:#151424;border:1px solid var(--line);border-radius:14px;padding:9px 10px;display:flex;justify-content:space-between;align-items:center;gap:6px}
 .lead small{display:block;color:var(--mute);font-size:11px}
 .lead .val{text-align:right;font-weight:800;color:#ffd24a;font-size:12px;white-space:nowrap}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
-.tile{position:relative;height:164px;border-radius:18px;padding:12px;text-align:left;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;border:2px solid #d49b35}
-.tile.pvp{background:radial-gradient(circle at 80% 35%,#5b3df5,#1c1646 70%)}
-.tile.raid{background:radial-gradient(circle at 80% 40%,#ff4d5e,#7d1124 72%)}
-.badge{align-self:flex-start;background:#f5c542;color:#1b1300;font:900 10px/1 Manrope;padding:4px 8px;border-radius:8px;margin-bottom:6px;text-transform:uppercase}
-.tile b{font:900 22px/1 Unbounded,sans-serif}
-.subpill{margin-top:6px;align-self:flex-start;background:rgba(0,0,0,.45);border-radius:999px;padding:3px 8px;font-size:11px}
-.cash{width:100%;border-radius:16px;padding:15px 16px;margin-bottom:12px;text-align:left;font:900 14px/1.2 Unbounded,sans-serif;text-transform:uppercase;background:linear-gradient(90deg,#c947c8,#6936e8);border:1px solid #e082ff;display:flex;align-items:center;gap:10px}
+.tile{position:relative;border-radius:18px;overflow:hidden;border:2px solid #d49b35;aspect-ratio:1.15/1}
+.tile img{width:100%;height:100%;object-fit:cover;display:block}
 .sec-head{display:flex;justify-content:space-between;align-items:center;margin:4px 0 8px}
 .sec-head h2{font:800 15px/1.2 Manrope,sans-serif}
-.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px}
-.chip{display:flex;align-items:center;gap:6px;white-space:nowrap;background:#191829;border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-weight:700}
-.cases-hero{width:100%;border-radius:20px;padding:18px;text-align:left;background:linear-gradient(135deg,#d95ca8,#8f3688);border:1px solid #ff9ad6;min-height:112px}
-.cases-hero b{display:block;font:900 20px/1.1 Unbounded,sans-serif}
-.cases-hero span{display:inline-block;margin-top:6px;background:rgba(255,255,255,.22);padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800}
 .view{display:none}.view.on{display:block}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.case{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;text-align:left}
-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:8px;width:calc(100% - 16px);max-width:424px;display:flex;background:linear-gradient(180deg,#189e52,#0f6e38);border:1px solid #4be08a;border-radius:28px;padding:5px;z-index:10;box-shadow:0 10px 30px rgba(0,0,0,.55)}
-nav button{flex:1;padding:8px 2px;border-radius:22px;font-size:10px;font-weight:800;color:#d9ffea;display:flex;flex-direction:column;align-items:center;gap:2px}
-nav button.on{background:#22c567;color:#052111}
+.dock-wrap{position:fixed;left:50%;transform:translateX(-50%);bottom:8px;width:calc(100% - 16px);max-width:424px;z-index:10;border-radius:28px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.6)}
+.dock-wrap img{display:block;width:100%;height:auto;pointer-events:none}
+.dock-hits{position:absolute;inset:0;display:grid;grid-template-columns:repeat(6,1fr)}
+.dock-hits button{width:100%;height:100%}
 .toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#fff;color:#111;padding:9px 14px;border-radius:12px;opacity:0;transition:.2s;pointer-events:none;z-index:30}
 .toast.show{opacity:1}
 </style></head><body>
@@ -80,42 +68,35 @@ nav button.on{background:#22c567;color:#052111}
   <div class="bal"><span class="ton"></span><b id="bal">10.00</b><button type="button" class="plus" id="plus">+</button></div>
  </header>
  <section class="view on" id="v-home">
-  <div class="banner">
-   <div><small>Турнир завершён</small><b>Кубок лотоса</b></div>
-   <div style="font-size:42px">🪷</div>
-  </div>
+  <button type="button" class="img-btn" data-go="cases"><img src="assets/banner-cup.png" alt="Кубок лотоса"></button>
   <div class="leaders">
    <div class="lead"><div><b>freaked0out</b><small>Lotus Dice</small></div><div class="val">⚡ ИКС ДНЯ<br>x437</div></div>
    <div class="lead"><div><b>user_7177436...</b><small>Upgrade</small></div><div class="val">🏆 ЗАНОС ДНЯ<br>+360.26</div></div>
   </div>
   <div class="tiles">
-   <button type="button" class="tile pvp" data-go="upgrade"><span class="badge">Без комиссии</span><b>PVP</b></button>
-   <button type="button" class="tile raid" data-go="roulette"><span class="badge">New</span><b>RAID</b><span class="subpill">👥 5</span></button>
+   <button type="button" class="tile" data-go="upgrade"><img src="assets/tile-pvp.png" alt="PVP"></button>
+   <button type="button" class="tile" data-go="roulette"><img src="assets/tile-raid.png" alt="RAID"></button>
   </div>
-  <button type="button" class="cash" data-go="profile">🎁 Кэшбэк и бонусы за уровень</button>
+  <button type="button" class="img-btn" data-go="profile"><img src="assets/cashback-banner.png" alt="Кэшбэк и бонусы за уровень"></button>
   <div class="sec-head"><h2>Недавнее</h2><span>›</span></div>
-  <div class="chips">
-   <button type="button" class="chip" data-go="cases">💼 Case$</button>
-   <button type="button" class="chip" data-go="upgrade">💹 Crypt</button>
-   <button type="button" class="chip" data-go="roulette">🏛 Olymp</button>
-   <button type="button" class="chip" data-go="upgrade">🎲 Dice</button>
-   <button type="button" class="chip" data-go="roulette">🎡 Roulette</button>
-  </div>
-  <button type="button" class="cases-hero" data-go="cases"><b>КЕЙСЫ LOTUS</b><span>15 КЕЙСОВ</span></button>
+  <button type="button" class="img-btn" data-go="cases"><img src="assets/recent-row.png" alt="Недавнее"></button>
  </section>
- <section class="view" id="v-cases"><div class="sec-head"><h2>Кейсы</h2></div><div class="grid" id="cases"></div></section>
- <section class="view" id="v-upgrade"><div class="sec-head"><h2>Апгрейд</h2></div><div class="lead"><div class="val" id="u-status">Готово к ставке</div></div></section>
- <section class="view" id="v-roulette"><div class="sec-head"><h2>Рулетка</h2></div><div class="lead"><div class="val" id="w-status">Выберите режим</div></div></section>
- <section class="view" id="v-profile"><div class="sec-head"><h2>Профиль</h2></div><div class="lead"><div><b id="p-name">Игрок</b><small>Уровень и кэшбэк</small></div><div class="val" id="p-cb">1%</div></div></section>
+ <section class="view" id="v-cases"><div class="sec-head"><h2>Кейсы</h2></div><div class="lead"><div class="val">15 кейсов доступно</div></div></section>
+ <section class="view" id="v-upgrade"><div class="sec-head"><h2>Апгрейд</h2></div><div class="lead"><div class="val">Готово к ставке</div></div></section>
+ <section class="view" id="v-roulette"><div class="sec-head"><h2>Рулетка</h2></div><div class="lead"><div class="val">Выберите режим</div></div></section>
+ <section class="view" id="v-profile"><div class="sec-head"><h2>Профиль</h2></div><div class="lead"><div><b>Игрок</b><small>Уровень и кэшбэк</small></div><div class="val">1%</div></div></section>
 </div>
-<nav>
- <button type="button" data-go="support">💬<span>Чат</span></button>
- <button type="button" class="on" data-go="home">🪷<span>Лотус</span></button>
- <button type="button" data-go="upgrade">⚡<span>Апгр...</span></button>
- <button type="button" data-go="cases">🏬<span>Мага...</span></button>
- <button type="button" data-go="roulette">😈<span>Клан</span></button>
- <button type="button" data-go="profile">🕵️<span>Про...</span></button>
-</nav>
+<div class="dock-wrap">
+ <img src="assets/dock-nav.png" alt="Навигация">
+ <div class="dock-hits">
+  <button type="button" data-go="support" aria-label="Чат"></button>
+  <button type="button" data-go="home" aria-label="Лотус"></button>
+  <button type="button" data-go="upgrade" aria-label="Апгрейд"></button>
+  <button type="button" data-go="cases" aria-label="Магазин"></button>
+  <button type="button" data-go="roulette" aria-label="Клан"></button>
+  <button type="button" data-go="profile" aria-label="Профиль"></button>
+ </div>
+</div>
 <div class="toast" id="toast"></div>
 <script>
 const tg=window.Telegram&&window.Telegram.WebApp;if(tg){tg.ready();tg.expand()}
@@ -123,8 +104,7 @@ const intro=document.getElementById('intro');
 setTimeout(()=>intro.classList.add('hide'),1800);
 intro.onclick=()=>intro.classList.add('hide');
 const go=v=>{if(v==='support'){const t=document.getElementById('toast');t.textContent='Поддержка: @lotus_support';t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2000);return}
- document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
- document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===v));window.scrollTo(0,0)};
+ document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));window.scrollTo(0,0)};
 document.getElementById('home').onclick=()=>go('home');
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
 </script></body></html>
