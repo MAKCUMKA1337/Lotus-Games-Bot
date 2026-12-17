@@ -8,8 +8,17 @@
 *{box-sizing:border-box;margin:0}
 body{background:radial-gradient(circle at 50% 0%,#281647 0%,var(--bg) 45%);color:var(--text);font:600 13px/1.35 Manrope,system-ui,sans-serif;display:flex;justify-content:center}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+#intro{position:fixed;inset:0;z-index:99;background:radial-gradient(circle at 50% 42%,#3a1470,#0b0914 72%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;transition:opacity .55s ease}
+#intro.hide{opacity:0;pointer-events:none}
+#intro svg{width:168px;animation:bloom 1.2s ease-out both,float 2.8s 1.2s ease-in-out infinite}
+#intro .petal{transform-origin:100px 148px;animation:open 1.1s ease-out both}
+#intro h1{font:900 34px/1 Unbounded,sans-serif;letter-spacing:.06em;text-transform:uppercase;background:linear-gradient(90deg,#ff9bd0,#fff,#c9a6ff);-webkit-background-clip:text;background-clip:text;color:transparent;animation:rise .9s .35s both}
+@keyframes bloom{from{transform:scale(.35);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes open{from{transform:rotate(0) scale(.45)}}
+@keyframes float{50%{transform:translateY(-8px)}}
+@keyframes rise{from{transform:translateY(18px);opacity:0}}
 #app{width:100%;max-width:440px;min-height:100vh;padding:8px 12px 104px;position:relative}
-header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 2px;background:rgba(11,9,20,.9);backdrop-filter:blur(8px)}
+header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 2px;background:rgba(11,9,20,.92);backdrop-filter:blur(8px)}
 .brand{display:flex;align-items:center;gap:7px;min-width:0}
 .logo{font:900 19px/1 Unbounded,sans-serif;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap}
 .dot{width:7px;height:7px;border-radius:50%;background:#26e07f;flex:none}
@@ -48,58 +57,74 @@ nav button.on{background:#22c567;color:#052111}
 .toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#fff;color:#111;padding:9px 14px;border-radius:12px;opacity:0;transition:.2s;pointer-events:none;z-index:30}
 .toast.show{opacity:1}
 </style></head><body>
+<div id="intro">
+ <svg viewBox="0 0 200 180" aria-hidden="true">
+  <g fill="#ff4fa3">
+   <ellipse class="petal" cx="100" cy="95" rx="20" ry="60" style="animation-delay:.08s"/>
+   <ellipse class="petal" cx="100" cy="95" rx="20" ry="60" transform="rotate(-35 100 148)" fill="#ff7cbc" style="animation-delay:.2s"/>
+   <ellipse class="petal" cx="100" cy="95" rx="20" ry="60" transform="rotate(35 100 148)" fill="#ff7cbc" style="animation-delay:.2s"/>
+   <ellipse class="petal" cx="100" cy="100" rx="18" ry="52" transform="rotate(-65 100 148)" fill="#c93d8a" style="animation-delay:.32s"/>
+   <ellipse class="petal" cx="100" cy="100" rx="18" ry="52" transform="rotate(65 100 148)" fill="#c93d8a" style="animation-delay:.32s"/>
+  </g>
+  <circle cx="100" cy="118" r="9" fill="#ffd24a"/>
+ </svg>
+ <h1>LOTUS GAME</h1>
+</div>
 <div id="app">
-<header>
-<div class="brand">
-<button type="button" class="logo" id="home" aria-label="LOTUS GAME">LOTUS GAME</button>
-<span class="dot"></span>
-<span class="lvpill">🪷 <span id="lvl">80</span></span>
-</div>
-<div class="bal"><span class="ton"></span><b id="bal">10.00</b><button type="button" class="plus" id="plus">+</button></div>
-</header>
-<section class="view on" id="v-home">
-<div class="banner">
-<div><small>Турнир завершён</small><b>Кубок лотоса</b></div>
-<div style="font-size:42px">🪷</div>
-</div>
-<div class="leaders">
-<div class="lead"><div><b>freaked0out</b><small>Lotus Dice</small></div><div class="val">⚡ ИКС ДНЯ<br>x437</div></div>
-<div class="lead"><div><b>user_7177436...</b><small>Upgrade</small></div><div class="val">🏆 ЗАНОС ДНЯ<br>+360.26</div></div>
-</div>
-<div class="tiles">
-<button type="button" class="tile pvp" data-go="upgrade"><span class="badge">Без комиссии</span><b>PVP</b></button>
-<button type="button" class="tile raid" data-go="roulette"><span class="badge">New</span><b>RAID</b><span class="subpill">👥 5</span></button>
-</div>
-<button type="button" class="cash" data-go="profile">🎁 Кэшбэк и бонусы за уровень</button>
-<div class="sec-head"><h2>Недавнее</h2><span>›</span></div>
-<div class="chips">
-<button type="button" class="chip" data-go="cases">💼 Case$</button>
-<button type="button" class="chip" data-go="upgrade">💹 Crypt</button>
-<button type="button" class="chip" data-go="roulette">🏛 Olymp</button>
-<button type="button" class="chip" data-go="upgrade">🎲 Dice</button>
-<button type="button" class="chip" data-go="roulette">🎡 Roulette</button>
-</div>
-<button type="button" class="cases-hero" data-go="cases"><b>КЕЙСЫ LOTUS</b><span>15 КЕЙСОВ</span></button>
-</section>
-<section class="view" id="v-cases"><div class="sec-head"><h2>Кейсы</h2></div><div class="grid" id="cases"></div></section>
-<section class="view" id="v-upgrade"><div class="sec-head"><h2>Апгрейд</h2></div><div class="lead"><div class="val" id="u-status">Готово к ставке</div></div></section>
-<section class="view" id="v-roulette"><div class="sec-head"><h2>Рулетка</h2></div><div class="lead"><div class="val" id="w-status">Выберите режим</div></div></section>
-<section class="view" id="v-profile"><div class="sec-head"><h2>Профиль</h2></div><div class="lead"><div><b id="p-name">Игрок</b><small>Уровень и кэшбэк</small></div><div class="val" id="p-cb">1%</div></div></section>
+ <header>
+  <div class="brand">
+   <button type="button" class="logo" id="home" aria-label="LOTUS GAME">LOTUS GAME</button>
+   <span class="dot"></span>
+   <span class="lvpill">🪷 <span id="lvl">80</span></span>
+  </div>
+  <div class="bal"><span class="ton"></span><b id="bal">10.00</b><button type="button" class="plus" id="plus">+</button></div>
+ </header>
+ <section class="view on" id="v-home">
+  <div class="banner">
+   <div><small>Турнир завершён</small><b>Кубок лотоса</b></div>
+   <div style="font-size:42px">🪷</div>
+  </div>
+  <div class="leaders">
+   <div class="lead"><div><b>freaked0out</b><small>Lotus Dice</small></div><div class="val">⚡ ИКС ДНЯ<br>x437</div></div>
+   <div class="lead"><div><b>user_7177436...</b><small>Upgrade</small></div><div class="val">🏆 ЗАНОС ДНЯ<br>+360.26</div></div>
+  </div>
+  <div class="tiles">
+   <button type="button" class="tile pvp" data-go="upgrade"><span class="badge">Без комиссии</span><b>PVP</b></button>
+   <button type="button" class="tile raid" data-go="roulette"><span class="badge">New</span><b>RAID</b><span class="subpill">👥 5</span></button>
+  </div>
+  <button type="button" class="cash" data-go="profile">🎁 Кэшбэк и бонусы за уровень</button>
+  <div class="sec-head"><h2>Недавнее</h2><span>›</span></div>
+  <div class="chips">
+   <button type="button" class="chip" data-go="cases">💼 Case$</button>
+   <button type="button" class="chip" data-go="upgrade">💹 Crypt</button>
+   <button type="button" class="chip" data-go="roulette">🏛 Olymp</button>
+   <button type="button" class="chip" data-go="upgrade">🎲 Dice</button>
+   <button type="button" class="chip" data-go="roulette">🎡 Roulette</button>
+  </div>
+  <button type="button" class="cases-hero" data-go="cases"><b>КЕЙСЫ LOTUS</b><span>15 КЕЙСОВ</span></button>
+ </section>
+ <section class="view" id="v-cases"><div class="sec-head"><h2>Кейсы</h2></div><div class="grid" id="cases"></div></section>
+ <section class="view" id="v-upgrade"><div class="sec-head"><h2>Апгрейд</h2></div><div class="lead"><div class="val" id="u-status">Готово к ставке</div></div></section>
+ <section class="view" id="v-roulette"><div class="sec-head"><h2>Рулетка</h2></div><div class="lead"><div class="val" id="w-status">Выберите режим</div></div></section>
+ <section class="view" id="v-profile"><div class="sec-head"><h2>Профиль</h2></div><div class="lead"><div><b id="p-name">Игрок</b><small>Уровень и кэшбэк</small></div><div class="val" id="p-cb">1%</div></div></section>
 </div>
 <nav>
-<button type="button" data-go="support">💬<span>Чат</span></button>
-<button type="button" class="on" data-go="home">🪷<span>Лотус</span></button>
-<button type="button" data-go="upgrade">⚡<span>Апгр...</span></button>
-<button type="button" data-go="cases">🏬<span>Мага...</span></button>
-<button type="button" data-go="roulette">😈<span>Клан</span></button>
-<button type="button" data-go="profile">🕵️<span>Про...</span></button>
+ <button type="button" data-go="support">💬<span>Чат</span></button>
+ <button type="button" class="on" data-go="home">🪷<span>Лотус</span></button>
+ <button type="button" data-go="upgrade">⚡<span>Апгр...</span></button>
+ <button type="button" data-go="cases">🏬<span>Мага...</span></button>
+ <button type="button" data-go="roulette">😈<span>Клан</span></button>
+ <button type="button" data-go="profile">🕵️<span>Про...</span></button>
 </nav>
 <div class="toast" id="toast"></div>
 <script>
 const tg=window.Telegram&&window.Telegram.WebApp;if(tg){tg.ready();tg.expand()}
+const intro=document.getElementById('intro');
+setTimeout(()=>intro.classList.add('hide'),1800);
+intro.onclick=()=>intro.classList.add('hide');
 const go=v=>{if(v==='support'){const t=document.getElementById('toast');t.textContent='Поддержка: @lotus_support';t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2000);return}
-document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
-document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===v));window.scrollTo(0,0)};
+ document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===v));window.scrollTo(0,0)};
 document.getElementById('home').onclick=()=>go('home');
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
 </script></body></html>
